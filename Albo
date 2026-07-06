@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Albo degli Eroi di Aetherna</title>
+    
+    <!-- Font Fantasy da Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=MedievalSharp&display=swap" rel="stylesheet">
+
+    <style>
+        /* Sfondo scuro della pagina per far risaltare la pergamena */
+        body {
+            background-color: #1a1512;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'MedievalSharp', cursive;
+        }
+
+        /* Contenitore Pergamena */
+        .pergamena {
+            background-color: #f2e3c6; /* Colore di fallback */
+            /* SOSTITUISCI l'URL qui sotto con l'immagine della tua pergamena */
+            background-image: url('https://www.transparenttextures.com/patterns/parchment.png'); 
+            max-width: 600px;
+            width: 100%;
+            min-height: 800px;
+            padding: 60px 50px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.7), inset 0 0 50px rgba(139, 94, 60, 0.5);
+            border-radius: 4px;
+            border: 2px solid #3d2b1f;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        /* Titolo Principale */
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #4a1c00;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #8b5e3c;
+            padding-bottom: 15px;
+        }
+
+        /* Sottotitolo */
+        .subtitle {
+            color: #5c4033;
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        /* Lista dei Nomi */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            font-size: 1.4rem;
+            color: #2b1d11;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            transition: transform 0.2s;
+        }
+
+        li:hover {
+            transform: scale(1.05);
+            color: #8b0000; /* Il nome diventa rosso scuro al passaggio del mouse */
+        }
+
+        /* Messaggio di caricamento */
+        .loading {
+            color: #8b5e3c;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pergamena">
+        <h1>Albo degli Eroi</h1>
+        <div class="subtitle">Coloro che hanno inciso il proprio nome nella leggenda</div>
+        
+        <ul id="lista-eroi">
+            <div class="loading">Consultando i registri della locanda...</div>
+        </ul>
+    </div>
+
+    <script>
+        // Sostituisci questo URL con il link CSV generato da Google Fogli
+        const URL_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRCNo2QjwAuU8JlYHxrlyK-5meu2Ge6wOPtB7RgjjvfrbTUzXmWf3TdV7TOLKo9pJW8dOavXME7J1VL/pub?output=csv';
+
+        async function caricaEroi() {
+            try {
+                const response = await fetch(URL_CSV);
+                const data = await response.text();
+                
+                // Dividi il testo del CSV in righe
+                const righe = data.split('\n');
+                const listaUlelem = document.getElementById('lista-eroi');
+                
+                // Svuota il messaggio di caricamento
+                listaUlelem.innerHTML = '';
+
+                // Ciclo sulle righe del foglio (partiamo da 1 se la riga 0 è l'intestazione "Nome Eroe")
+                for (let i = 1; i < righe.length; i++) {
+                    const nome = righe[i].trim();
+                    
+                    // Se la riga non è vuota, aggiungila alla lista
+                    if (nome.length > 0) {
+                        const li = document.createElement('li');
+                        li.textContent = `🛡️  ${nome}`;
+                        listaUlelem.appendChild(li);
+                    }
+                }
+            } catch (error) {
+                console.error("Errore nel caricamento dei dati:", error);
+                document.getElementById('lista-eroi').innerHTML = '<li>Errore nel caricamento del registro.</li>';
+            }
+        }
+
+        // Avvia la funzione al caricamento della pagina
+        caricaEroi();
+    </script>
+</body>
+</html>
